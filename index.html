@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Robonotas | Captação de XML e conferência fiscal para escritórios de contabilidade</title>
-<meta name="description" content="O Robonotas busca sozinho NF-e, CT-e, NFS-e e NFC-e das empresas que o seu escritório atende, usando o certificado A1 de cada uma. Tudo organizado no painel, com ZIP do mês, analytics, conferência fiscal, retenções e IBS/CBS. A partir de R$ 3,00 por CNPJ, sem limite de notas.">
+<title>Robonotas | Conferência fiscal, Reforma Tributária e insights para escritórios de contabilidade</title>
+<meta name="description" content="Conferência fiscal, retenções, visão mensal de IBS/CBS, margem estimada, alertas de alta nos preços de compra e a visão da carteira dos seus clientes, alimentados pela captação automática de NF-e de entrada, CT-e e NFS-e, sem limite de notas. R$ 3,00 por CNPJ/mês.">
 <meta name="theme-color" content="#9133D4">
 <link rel="canonical" href="https://robonotas.robolabs.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://robonotas.robolabs.com.br/">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Robolabs">
-<meta property="og:title" content="Robonotas | Os XML das suas empresas chegam sozinhos">
-<meta property="og:description" content="Captação automática de NF-e, CT-e, NFS-e e NFC-e com o certificado A1 de cada empresa. Painel organizado, ZIP mensal, analytics com conferência fiscal, retenções e IBS/CBS por empresa.">
+<meta property="og:title" content="Robonotas | Conferência fiscal, Reforma Tributária e insights dos seus clientes">
+<meta property="og:description" content="Apontamentos de conferência fiscal antes do fechamento, retenções, IBS/CBS por mês, margem estimada, preços de compra e a carteira dos seus clientes, com os XML de NF-e de entrada, CT-e e NFS-e captados sozinhos.">
 <meta property="og:image" content="https://robonotas.robolabs.com.br/assets/img/og-image.jpg">
 <meta property="og:image:alt" content="Painel do Robonotas com o analytics de uma empresa de demonstração: faturamento e compras líquidos">
 <meta name="twitter:image" content="https://robonotas.robolabs.com.br/assets/img/og-image.jpg">
@@ -55,20 +55,14 @@
       "image": "https://robonotas.robolabs.com.br/assets/img/og-image.jpg",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "Captação automática de XML (NF-e, CT-e, NFS-e e NFC-e) para escritórios de contabilidade, com painel, exportação mensal, analytics por empresa, conferência fiscal, retenções e IBS/CBS.",
+      "description": "Conferência fiscal, retenções, IBS/CBS, margem estimada, preços de compra e carteira para escritórios de contabilidade, alimentados pela captação automática de XML de NF-e de entrada, CT-e e NFS-e, com painel, exportação mensal e analytics por empresa.",
       "publisher": {"@id": "https://www.robolabs.com.br/#org"},
       "offers": {
-        "@type": "AggregateOffer",
-        "lowPrice": "3.00",
-        "highPrice": "5.00",
+        "@type": "Offer",
+        "price": "3.00",
         "priceCurrency": "BRL",
-        "offerCount": 3,
-        "description": "Preço por CNPJ por mês, sem limite de notas. O valor da faixa vale para todos os CNPJs; mensalidade mínima R$ 99; acima de 500 CNPJs, negociação direta.",
-        "priceSpecification": [
-          {"@type": "UnitPriceSpecification", "price": "5.00", "priceCurrency": "BRL", "unitText": "CNPJ por mês (1 a 50 CNPJs)", "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 50}},
-          {"@type": "UnitPriceSpecification", "price": "4.00", "priceCurrency": "BRL", "unitText": "CNPJ por mês (51 a 200 CNPJs; vale para todos os CNPJs)", "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 51, "maxValue": 200}},
-          {"@type": "UnitPriceSpecification", "price": "3.00", "priceCurrency": "BRL", "unitText": "CNPJ por mês (201 a 500 CNPJs; vale para todos os CNPJs)", "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 201, "maxValue": 500}}
-        ]
+        "description": "R$ 3,00 por CNPJ por mês, sem limite de notas e com conferência fiscal inclusa. Mensalidade mínima R$ 99,00; acima de 500 CNPJs, negociação direta. Plano anual: pagamento mensal com 10% de desconto e implantação isenta.",
+        "priceSpecification": {"@type": "UnitPriceSpecification", "price": "3.00", "priceCurrency": "BRL", "unitText": "CNPJ por mês"}
       }
     }
   ]
@@ -89,13 +83,14 @@
       <span></span><span></span><span></span>
     </button>
     <nav id="menu" class="nav" aria-label="Principal">
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#conferencia">Conferência fiscal</a>
+      <a href="#tributos">Retenções e IBS/CBS</a>
       <a href="#analytics">Analytics</a>
-      <a href="#conferencia">Conferência</a>
+      <a href="#carteira">Carteira</a>
+      <a href="#funcionalidades">Captação</a>
       <a href="#precos">Preços</a>
       <a href="#faq">Dúvidas</a>
-      <a class="btn btn--sm" href="#contato">Agendar demonstração</a>
+      <a class="btn btn--sm" href="#contato">Testar com XML</a>
     </nav>
   </div>
 </header>
@@ -107,24 +102,25 @@
   <div class="wrap hero__grid">
     <div class="hero__txt">
       <p class="eyebrow">Robonotas · para escritórios de contabilidade</p>
-      <h1>Os XML das suas empresas chegam <span class="hl">sozinhos</span>. Todo dia.</h1>
-      <p class="lead">O Robonotas usa o certificado A1 de cada cliente para buscar NF-e, CT-e, NFS-e e NFC-e direto na SEFAZ e no Ambiente Nacional, várias vezes ao dia. Sua equipe encontra tudo organizado e ainda ganha apoio na conferência: apontamentos fiscais nos XML, tributos destacados, retenções e IBS/CBS por empresa e período.</p>
-      <p class="hero__badge"><strong>Sem limite de notas e com conferência fiscal inclusa</strong><span>Você paga por CNPJ monitorado, não pelo volume de notas.</span></p>
+      <h1>Conferência fiscal, Reforma Tributária e insights dos seus clientes — com os XML captados <span class="hl">sozinhos</span>.</h1>
+      <p class="lead">O Robonotas vai além de baixar XML. A partir das notas captadas automaticamente (NF-e de entrada, CT-e e NFS-e, inclusive a Nota Paulistana das empresas de São Paulo), ele entrega ao contador o que um captador comum não mostra: apontamentos da conferência fiscal antes do fechamento, retenções, visão mensal de IBS e CBS, margem estimada e alertas de alta nos preços de compra dos clientes. Tudo sem limite de notas.</p>
       <div class="ctas">
-        <a class="btn" data-wa href="https://wa.me/551239500730">Agendar demonstração</a>
-        <a class="btn btn--ghost" href="#precos">Ver preços</a>
+        <a class="btn" data-wa-teste href="https://wa.me/551239500730">Testar com XML de um cliente</a>
+        <a class="btn btn--ghost" href="#conferencia">Ver o que ele encontra</a>
       </div>
+      <p class="hero__badge"><strong>Sem limite de notas e com conferência fiscal inclusa</strong><span>R$ 3,00 por CNPJ monitorado por mês, não pelo volume de notas.</span></p>
       <ul class="checks checks--inline">
-        <li>Sem limite de notas</li>
-        <li>Cobrança por CNPJ</li>
         <li>Conferência fiscal incluída</li>
-        <li>Demonstração ao vivo</li>
+        <li>Retenções e IBS/CBS</li>
+        <li>Margem estimada e preços de compra</li>
+        <li>Carteira: todas as empresas numa tela</li>
+        <li>Teste com XML de um cliente</li>
       </ul>
     </div>
     <figure class="hero__shot">
       <button class="shot" data-full="assets/img/conf-totais.webp" data-caption="Analytics da empresa demonstração: faturamento e compras líquidos (sem devoluções), remessas e transferências em card próprio, documentos por tipo, tributos destacados e top CFOPs.">
         <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Robonotas · Analytics</span></span>
-        <img src="assets/img/conf-totais-800.webp" srcset="assets/img/conf-totais-800.webp 800w, assets/img/conf-totais.webp 1500w" sizes="(min-width: 1000px) 620px, 100vw" width="800" height="753" alt="Painel do Robonotas com o analytics de uma empresa de demonstração: cartões de faturamento líquido, compras líquidas, ticket médio e remessas/transferências, gráfico de faturamento x compras por mês e tabelas de documentos por tipo e tributos destacados." fetchpriority="high"></span>
+        <img src="assets/img/conf-totais-800.webp" srcset="assets/img/conf-totais-800.webp 800w, assets/img/conf-totais.webp 1500w" sizes="(min-width: 1000px) 620px, 100vw" width="800" height="718" alt="Painel do Robonotas com o analytics de uma empresa de demonstração: cartões de faturamento líquido, compras líquidas, ticket médio e remessas/transferências, gráfico de faturamento x compras por mês e tabelas de documentos por tipo e tributos destacados." fetchpriority="high"></span>
       </button>
       <figcaption>Painel real com dados fictícios da empresa de demonstração. Clique para ampliar.</figcaption>
     </figure>
@@ -135,68 +131,336 @@
 <section class="sec" id="dor" aria-labelledby="dor-t">
   <div class="wrap">
     <p class="eyebrow">O dia a dia do fiscal</p>
-    <h2 id="dor-t">Fechar o mês não deveria começar com uma caça aos XML</h2>
-    <p class="sub">Se alguma destas situações parece familiar, o Robonotas foi feito para o seu escritório.</p>
+    <h2 id="dor-t">Ter os XML na pasta não resolve o fechamento</h2>
+    <p class="sub">Mesmo quando os XML já chegaram, ainda sobra trabalho para conferir, entender e responder ao cliente. Se alguma destas situações parece familiar, o Robonotas foi feito para o seu escritório.</p>
     <div class="cards cards--4">
       <article class="card pain">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span>
-        <h3>Um portal para cada nota</h3>
-        <p>Alguém da equipe entra em vários portais, empresa por empresa, para baixar XML de NF-e, CT-e e NFS-e. Todo mês, do zero.</p>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg></span>
+        <h3>Divergências descobertas tarde demais</h3>
+        <p>CFOP incoerente, ICMS-ST faltando, nota duplicada... quando o problema só aparece depois de fechar o mês, ou quando o cliente reclama, o retrabalho já está feito.</p>
       </article>
       <article class="card pain">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4v6m0 3v.5"/></svg></span>
-        <h3>A nota esquecida do fechamento</h3>
-        <p>Aquela nota que ninguém viu aparece justo na hora de fechar e obriga a refazer apuração, lançamentos e conferências.</p>
+        <h3>Retenções escondidas nota por nota</h3>
+        <p>Para saber quais notas tiveram retenção, alguém abre nota por nota. Falta uma visão consolidada do que foi retido em cada empresa e período.</p>
       </article>
       <article class="card pain">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg></span>
-        <h3>Certificado vencido sem aviso</h3>
-        <p>O A1 do cliente vence, ninguém percebe e a busca de notas para. Quando o problema aparece, o mês já está atrasado.</p>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span>
+        <h3>Reforma Tributária sem visão prática</h3>
+        <p>Acompanhar IBS e CBS por empresa e por mês ainda exige abrir XML por XML, e o cliente quer saber como a mudança aparece nas notas dele.</p>
       </article>
       <article class="card pain">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></span>
-        <h3>Retrabalho que se repete</h3>
-        <p>Pedir XML ao cliente, conferir se chegou tudo, renomear, organizar pastas... trabalho repetitivo que toma o tempo de quem deveria analisar.</p>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9M15 6h5v5"/></svg></span>
+        <h3>Cliente perguntando por que a margem caiu</h3>
+        <p>E o escritório sem dados rápidos de margem estimada e de alta nos preços de compra para responder com segurança.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- 3. COMO FUNCIONA -->
-<section class="sec sec--soft" id="como-funciona" aria-labelledby="como-t">
+<!-- 3. CONFERÊNCIA FISCAL -->
+<section class="sec sec--soft" id="conferencia" aria-labelledby="conf-t">
   <div class="wrap">
-    <p class="eyebrow">Como funciona</p>
-    <h2 id="como-t">Configure uma vez. O robô cuida do resto.</h2>
-    <ol class="steps">
-      <li class="step">
-        <span class="step__n" aria-hidden="true">1</span>
-        <h3>Cadastre a empresa</h3>
-        <p>Informe o CNPJ e envie o certificado A1 pelo próprio painel. Nada de mandar certificado por e-mail.</p>
-      </li>
-      <li class="step">
-        <span class="step__n" aria-hidden="true">2</span>
-        <h3>O robô capta sozinho</h3>
-        <p>Várias vezes ao dia, o Robonotas consulta a SEFAZ e o Ambiente Nacional, respeitando os limites de consulta para evitar bloqueio.</p>
-      </li>
-      <li class="step">
-        <span class="step__n" aria-hidden="true">3</span>
-        <h3>Tudo organizado no painel</h3>
-        <p>XML, PDF e eventos (cancelamentos, cartas de correção) ficam vinculados a cada nota, por empresa, tipo e entrada/saída.</p>
-      </li>
-      <li class="step">
-        <span class="step__n" aria-hidden="true">4</span>
-        <h3>Exporte, analise e confira</h3>
-        <p>Baixe o ZIP do mês com XML, PDF e planilhas, ou abra o analytics da empresa: totais, tributos, retenções e os apontamentos da conferência fiscal antes de fechar.</p>
-      </li>
-    </ol>
+    <p class="eyebrow">Conferência fiscal</p>
+    <h2 id="conf-t">Saiba o que vale conferir nos XML antes de fechar o mês</h2>
+    <p class="sub">A Conferência fiscal é uma aba do Analytics. Por empresa e período, ela lê os XML de entrada e de saída e aponta o que merece um segundo olhar.</p>
+
+    <figure class="conf-hero">
+      <button class="shot" data-full="assets/img/conf-visao-subabas.webp" data-caption="Conferência fiscal com as sub-abas Tudo, Produtos e Serviços e os temas com a contagem de apontamentos por severidade.">
+        <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Analytics · Conferência fiscal</span></span>
+        <img src="assets/img/conf-visao-subabas-800.webp" srcset="assets/img/conf-visao-subabas-800.webp 800w, assets/img/conf-visao-subabas.webp 1400w" sizes="(min-width: 1000px) 980px, 100vw" width="800" height="591" loading="lazy" alt="Aba Conferência fiscal do Robonotas com as sub-abas Tudo, Produtos e Serviços e cartões por tema, com a contagem de apontamentos por severidade."></span>
+      </button>
+      <figcaption>Os temas em cartões, com a contagem por severidade, nas sub-abas Tudo, Produtos e Serviços. Clique para ampliar.</figcaption>
+    </figure>
+
+    <ul class="conf-temas">
+      <li><strong>ICMS-ST</strong> <span>ST destacado com CFOP que não é de ST, e o contrário.</span></li>
+      <li><strong>CFOP x UF</strong> <span>CFOP incompatível com a UF ou com o destino.</span></li>
+      <li><strong>Alíquota e DIFAL</strong> <span>Alíquota interestadual fora do padrão, ou DIFAL ausente.</span></li>
+      <li><strong>Revenda x uso e consumo</strong> <span>Compra que parece de uso e consumo ou ativo.</span></li>
+      <li><strong>NCM</strong> <span>NCM ausente ou inválido.</span></li>
+      <li><strong>Unidade e quantidade</strong> <span>Compra e venda em unidades incoerentes, como caixa e unidade.</span></li>
+      <li><strong>Cancelamentos e duplicidades</strong> <span>Cancelamento fora do prazo ou em outro mês, e possíveis duplicadas.</span></li>
+      <li><strong>Fornecedores</strong> <span>Fornecedor inapto, baixado ou suspenso na Receita. Situação informativa.</span></li>
+      <li><strong>IBS/CBS</strong> <span>CST ou Código de Classificação Tributária inválido, vencido ou incompatível.</span></li>
+      <li><strong>Simples Nacional e MEI</strong> <span>Aviso quando a empresa chega a 80% do sublimite ou do limite.</span></li>
+      <li><strong>Código de serviço</strong> <span>NFS-e prestada com item fora da lista da empresa.</span></li>
+      <li><strong>Palavras-chave</strong> <span>Palavras escolhidas pelo escritório, por carteira ou por empresa.</span></li>
+      <li><strong>Numeração de NFC-e e NFS-e</strong> <span>Mostra os números que faltam na sequência das notas emitidas pela empresa. A parte de NFC-e se aplica a empresas de SP.</span></li>
+    </ul>
+    <p class="note conf-subabas">A Conferência fiscal separa os apontamentos nas sub-abas Tudo, Produtos e Serviços.</p>
+
+    <div class="sev" aria-label="Severidades dos apontamentos">
+      <span class="sev__t">Cada apontamento tem uma severidade:</span>
+      <span class="chip chip--err">erro provável</span>
+      <span class="chip chip--ver">verificar</span>
+      <span class="chip chip--sug">sugestão</span>
+    </div>
+
+    <div class="details conf-exemplos">
+      <figure>
+        <button class="shot" data-full="assets/img/conf-difal.webp" data-caption="Venda interestadual a não contribuinte sem DIFAL: o que foi encontrado na nota e o que era esperado.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Alíquota e DIFAL</span></span>
+          <img src="assets/img/conf-difal.webp" width="1500" height="213" loading="lazy" alt="Apontamento de venda interestadual a não contribuinte sem DIFAL, com severidade erro provável, documento, contraparte, CFOP, encontrado e esperado."></span>
+        </button>
+        <figcaption><strong>Encontrado x esperado.</strong> Cada apontamento mostra a nota, o que foi encontrado e o que era esperado, com link para a nota e o DANFE.</figcaption>
+      </figure>
+      <figure>
+        <button class="shot" data-full="assets/img/conf-duplic.webp" data-caption="Possíveis duplicidades: mesmo número de nota em chaves diferentes.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Cancelamentos e duplicidades</span></span>
+          <img src="assets/img/conf-duplic.webp" width="1500" height="316" loading="lazy" alt="Apontamento de possíveis notas duplicadas: mesma nota em duas chaves diferentes, com severidade erro provável."></span>
+        </button>
+        <figcaption><strong>Possíveis duplicidades.</strong> A mesma nota em chaves diferentes aparece antes de virar retrabalho.</figcaption>
+      </figure>
+      <figure>
+        <button class="shot" data-full="assets/img/conf-ibscbs.webp" data-caption="Grupo IBS/CBS da Conferência fiscal: CST ou Código de Classificação Tributária inexistente ou fora de vigência, CST incompatível com o código e valor diferente de base vezes alíquota.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">IBS/CBS</span></span>
+          <img src="assets/img/conf-ibscbs-800.webp" srcset="assets/img/conf-ibscbs-800.webp 800w, assets/img/conf-ibscbs.webp 1400w" sizes="(min-width: 1000px) 540px, 100vw" width="800" height="373" loading="lazy" alt="Grupo IBS/CBS da Conferência fiscal com apontamentos de Código de Classificação Tributária inexistente ou fora de vigência."></span>
+        </button>
+        <figcaption><strong>IBS/CBS.</strong> CST ou Código de Classificação Tributária inexistente, fora de vigência ou incompatível, para revisão.</figcaption>
+      </figure>
+      <figure>
+        <button class="shot" data-full="assets/img/conf-numeracao-nfce-sp.webp" data-caption="Furos de numeração de NFC-e de uma empresa de São Paulo. A parte de NFC-e se aplica a empresas de SP.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Numeração</span></span>
+          <img src="assets/img/conf-numeracao-nfce-sp-800.webp" srcset="assets/img/conf-numeracao-nfce-sp-800.webp 800w, assets/img/conf-numeracao-nfce-sp.webp 1440w" sizes="(min-width: 1000px) 540px, 100vw" width="800" height="181" loading="lazy" alt="Conferência de furos de numeração de NFC-e de uma empresa de demonstração de São Paulo."></span>
+        </button>
+        <figcaption><strong>Numeração de NFC-e e NFS-e.</strong> Mostra os números que faltam na sequência. A parte de NFC-e se aplica a empresas de SP.</figcaption>
+      </figure>
+    </div>
+
+    <ul class="checks checks--cols conf__checks">
+      <li>Por empresa e período, nos XML de entrada e saída</li>
+      <li>Exporta CSV por análise e XLSX com todas</li>
+      <li>Cada contabilidade vê só as próprias empresas</li>
+    </ul>
+    <p class="note"><strong>Apoio à conferência, não substitui a revisão do contador.</strong> A Conferência fiscal usa regras gerais e não considera regimes especiais nem benefícios por UF. Ela aponta o que vale conferir; a análise e a decisão continuam com o seu escritório.</p>
   </div>
 </section>
 
-<!-- 4. FUNCIONALIDADES -->
+<!-- 4. RETENÇÕES E IBS/CBS -->
+<section class="sec" id="tributos" aria-labelledby="trib-t">
+  <div class="wrap">
+    <p class="eyebrow">Retenções e IBS/CBS</p>
+    <h2 id="trib-t">Tributos retidos e IBS/CBS sem abrir nota por nota</h2>
+    <div class="feature-main">
+      <div>
+        <ul class="doclist">
+          <li><strong>Selo “Ret.” nas listas</strong> <span>Nas listas de NF-e, NFS-e, CT-e e Documentos, só nas notas com retenção. Ao passar o mouse, aparece cada imposto retido com base, percentual e valor.</span></li>
+          <li><strong>Cada retenção identificada</strong> <span>ISS retido, IRRF, INSS/CP, PIS, COFINS, CSLL, PIS/COFINS/CSLL somados na NFS-e nacional e ICMS-ST retido no CT-e.</span></li>
+          <li><strong>Filtro “Com retenção”</strong> <span>Liste só as notas com retenção, direto nas listas.</span></li>
+          <li><strong>Quadros no Analytics</strong> <span>“Tributos destacados” e “Tributos retidos”, de saídas e entradas, por empresa e período.</span></li>
+          <li><strong>Retenções da carteira</strong> <span>O que cada empresa reteve nas notas recebidas e o que os clientes retiveram nas notas emitidas, por empresa e tributo, no mês ou em 12 meses.</span></li>
+          <li><strong>Notas de serviço com retenção</strong> <span>Lista das notas de serviço com retenção, separadas em prestadas e tomadas, com planilha.</span></li>
+        </ul>
+      </div>
+      <figure>
+        <button class="shot" data-full="assets/img/ret-selo.webp" data-caption="Lista de NFS-e com o selo “Ret.” nas notas com retenção e o detalhe ao passar o mouse: cada imposto retido com base, percentual e valor.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Robonotas · NFS-e</span></span>
+          <img src="assets/img/ret-selo-800.webp" srcset="assets/img/ret-selo-800.webp 800w, assets/img/ret-selo.webp 1500w" sizes="(min-width: 1000px) 640px, 100vw" width="800" height="404" loading="lazy" alt="Lista de NFS-e com o selo Ret. e a caixa de detalhe mostrando INSS retido, PIS/COFINS/CSLL retidos, ISS retido pelo tomador e IRRF retido, com base, percentual e valor."></span>
+        </button>
+        <figcaption>Selo “Ret.” com o detalhe de cada retenção ao passar o mouse.</figcaption>
+      </figure>
+    </div>
+
+    <div class="ibs">
+      <div class="ibs__txt">
+        <span class="badge">Reforma tributária</span>
+        <h3>IBS e CBS por mês</h3>
+        <p>O quadro “IBS e CBS por mês” mostra o IBS UF, o IBS Municipal e a CBS destacados nas notas, de saídas e entradas. As colunas de retenção e de IBS/CBS também entram na planilha do ZIP e no bloco de tributos da API, e o IBS/CBS aparece no DACTE.</p>
+        <p>As tabelas oficiais de CST e de Código de Classificação Tributária ficam no painel, com busca e planilha. A Conferência fiscal sinaliza CST ou Código de Classificação Tributária inexistente, fora de vigência ou incompatível, para revisão.</p>
+      </div>
+      <figure>
+        <button class="shot" data-full="assets/img/ret-tributos.webp" data-caption="Quadros do Analytics: Tributos destacados (incluindo IBS UF, IBS Município e CBS), Tributos retidos de saídas e entradas, e IBS e CBS por mês.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Analytics · Tributos</span></span>
+          <img src="assets/img/ret-tributos-800.webp" srcset="assets/img/ret-tributos-800.webp 800w, assets/img/ret-tributos.webp 1500w" sizes="(min-width: 1000px) 700px, 100vw" width="800" height="401" loading="lazy" alt="Quadros de tributos destacados, tributos retidos (saídas e entradas) e IBS e CBS por mês, com IBS UF, IBS Municipal e CBS."></span>
+        </button>
+        <figcaption>Tributos destacados, tributos retidos e IBS/CBS por mês, lado a lado.</figcaption>
+      </figure>
+    </div>
+
+    <div class="nov__shots trib-extra">
+      <figure>
+        <button class="shot" data-full="assets/img/ret-carteira.webp" data-caption="Retenções da carteira: o que cada empresa reteve nas notas recebidas e o que os clientes retiveram nas notas emitidas, por empresa e tributo.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Carteira · Retenções</span></span>
+          <img src="assets/img/ret-carteira-800.webp" srcset="assets/img/ret-carteira-800.webp 800w, assets/img/ret-carteira.webp 1700w" sizes="(min-width: 1000px) 640px, 100vw" width="800" height="228" loading="lazy" alt="Retenções da carteira com os valores retidos pela empresa nas notas recebidas e os valores retidos pelos clientes nas notas emitidas, por tributo."></span>
+        </button>
+        <figcaption><strong>Retenções da carteira.</strong> Por empresa e tributo, no mês ou em 12 meses.</figcaption>
+      </figure>
+      <figure>
+        <button class="shot" data-full="assets/img/tabelas-ibscbs.webp" data-caption="Tabelas oficiais de CST e de Código de Classificação Tributária de IBS/CBS, com busca e planilha.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">CST e Código de Classificação Tributária</span></span>
+          <img src="assets/img/tabelas-ibscbs-800.webp" srcset="assets/img/tabelas-ibscbs-800.webp 800w, assets/img/tabelas-ibscbs.webp 1400w" sizes="(min-width: 1000px) 520px, 100vw" width="800" height="397" loading="lazy" alt="Tabelas oficiais de CST e de Código de Classificação Tributária de IBS/CBS, com busca e link para baixar a planilha."></span>
+        </button>
+        <figcaption><strong>Tabelas oficiais.</strong> CST e Código de Classificação Tributária, com busca e planilha.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ANALYTICS -->
+<section class="sec sec--dark" id="analytics" aria-labelledby="ana-t">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--light">Analytics por empresa</p>
+    <h2 id="ana-t">Entenda o mês do cliente antes de fechar</h2>
+    <p class="sub">Os XML já estão lá, então o Robonotas transforma tudo em números para o contador. Filtre por empresa, por período (mês, trimestre, ano ou intervalo) e por entrada/saída. A natureza de cada nota é identificada pelo CFOP e pela finalidade da nota.</p>
+    <ul class="checks checks--light checks--cols">
+      <li>Faturamento líquido: vendas menos devoluções de venda</li>
+      <li>Compras líquidas: compras menos devoluções de compra</li>
+      <li>Remessas, transferências e outras naturezas fora dos totais, em card próprio</li>
+      <li>Comparação com o mês anterior e o mesmo mês do ano anterior</li>
+      <li>Tributos destacados, tributos retidos e IBS/CBS por mês</li>
+      <li>Rankings top 10 em XLSX, sem devoluções e remessas (com opção de incluir)</li>
+      <li>Coluna Regime nos rankings, com aviso quando a nota e a Receita não batem</li>
+      <li>Ficha do fornecedor: compras, situação cadastral na Receita, regime e produtos comprados, com custo unitário. A situação na Receita é informativa</li>
+    </ul>
+    <div class="gallery">
+      <figure>
+        <button class="shot" data-full="assets/img/conf-totais.webp" data-caption="Visão geral com totais líquidos: faturamento = vendas − devoluções de venda; compras = compras − devoluções de compra; remessas, transferências e outras naturezas em card próprio. Comparação com o mês anterior e com o mesmo mês do ano anterior.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Analytics · Visão geral</span></span>
+          <img src="assets/img/conf-totais-800.webp" width="800" height="718" loading="lazy" alt="Visão geral do analytics com faturamento líquido e compras líquidas comparados ao mês anterior e ao mesmo mês do ano anterior, e card de remessas e transferências fora dos totais."></span>
+        </button>
+        <figcaption><strong>Totais líquidos.</strong> Devoluções descontadas, remessas e transferências à parte, com comparação automática com o mês anterior e o mesmo mês do ano anterior.</figcaption>
+      </figure>
+      <figure>
+        <button class="shot" data-full="assets/img/demo-analytics-rankings.webp" data-caption="Rankings top 10: fornecedores, clientes, produtos por valor e quantidade (com NCM), serviços, prestadores, transportadoras e municípios/UF. Todos exportáveis em XLSX.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Analytics · Rankings</span></span>
+          <img src="assets/img/demo-analytics-rankings-800.webp" width="800" height="657" loading="lazy" alt="Rankings do analytics com top 10 fornecedores, prestadores de serviço, clientes e tomadores da empresa de demonstração."></span>
+        </button>
+        <figcaption><strong>Rankings top 10.</strong> Fornecedores, clientes, produtos (com NCM), serviços, prestadores, transportadoras e municípios/UF.</figcaption>
+      </figure>
+      <figure>
+        <button class="shot" data-full="assets/img/demo-analytics-insights.webp" data-caption="Insights automáticos: variação acima do limite configurado, concentração, fornecedores e clientes novos, notas só com resumo e notas fora do prazo de ciência.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Analytics · Insights</span></span>
+          <img src="assets/img/demo-analytics-insights-800.webp" width="800" height="555" loading="lazy" alt="Tela de insights com alerta de variação do faturamento acima de 30%, concentração em um prestador de serviço, fornecedor novo no período e os indicadores de notas só com resumo e fora do prazo de ciência."></span>
+        </button>
+        <figcaption><strong>Insights automáticos.</strong> Fornecedor ou cliente novo, variação de ±30% (configurável), concentração, notas só com resumo e fora do prazo de ciência.</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-main ana-extra">
+      <div>
+        <h3>Ficha do fornecedor e coluna Regime</h3>
+        <ul class="doclist">
+          <li><strong>Ficha do fornecedor</strong> <span>Compras, situação cadastral na Receita, regime e produtos comprados, com custo unitário. A situação na Receita é informativa.</span></li>
+          <li><strong>Coluna Regime</strong> <span>Nos rankings, o regime do fornecedor, do prestador, do cliente ou do tomador, com aviso quando a nota e a Receita não batem.</span></li>
+        </ul>
+      </div>
+      <figure>
+        <button class="shot" data-full="assets/img/fornecedor-ficha.webp" data-caption="Ficha do fornecedor: situação cadastral na Receita, regime, compras no período e histórico.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Analytics · Ficha do fornecedor</span></span>
+          <img src="assets/img/fornecedor-ficha-800.webp" srcset="assets/img/fornecedor-ficha-800.webp 800w, assets/img/fornecedor-ficha.webp 1400w" sizes="(min-width: 1000px) 640px, 100vw" width="800" height="261" loading="lazy" alt="Ficha de um fornecedor de demonstração com a situação baixada na Receita, o regime e os totais de compras."></span>
+        </button>
+        <figcaption>Ficha do fornecedor, com situação na Receita e regime. Clique para ampliar.</figcaption>
+      </figure>
+    </div>
+    <figure class="ana-regime">
+      <button class="shot" data-full="assets/img/rankings-regime.webp" data-caption="Ranking de fornecedores com a coluna Regime.">
+        <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Analytics · Rankings</span></span>
+        <img src="assets/img/rankings-regime-800.webp" srcset="assets/img/rankings-regime-800.webp 800w, assets/img/rankings-regime.webp 1400w" sizes="(min-width: 1000px) 900px, 100vw" width="800" height="224" loading="lazy" alt="Ranking de fornecedores com a coluna Regime, em dados fictícios de demonstração."></span>
+      </button>
+      <figcaption>Ranking de fornecedores com a coluna Regime.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 5b. CARTEIRA -->
+<section class="sec" id="carteira" aria-labelledby="cart-t">
+  <div class="wrap">
+    <p class="eyebrow">Carteira</p>
+    <h2 id="cart-t">Todas as empresas da carteira numa tela só</h2>
+    <p class="sub">A Carteira junta as empresas do escritório numa visão só: faturamento dos últimos 12 meses, alertas por empresa e o quadro do Simples Nacional e do MEI.</p>
+    <div class="feature-main">
+      <div>
+        <ul class="doclist">
+          <li><strong>Faturamento de 12 meses</strong> <span>Faturamento dos últimos 12 meses e ranking por empresa.</span></li>
+          <li><strong>Alertas por empresa</strong> <span>Certificado vencendo, captura parada, mês sem NFS-e tomada, NFS-e canceladas, substituídas ou retroativas.</span></li>
+          <li><strong>O que mudou</strong> <span>Resumo do que mudou na carteira no período escolhido.</span></li>
+          <li><strong>Retenções da carteira</strong> <span>O que cada empresa reteve e o que os clientes retiveram, por empresa e tributo.</span></li>
+          <li><strong>Simples Nacional e MEI</strong> <span>Quadro com o quanto cada empresa já usou do sublimite ou do limite, e a projeção do ano.</span></li>
+          <li><strong>Planilha da carteira</strong> <span>A visão da carteira também sai em planilha.</span></li>
+        </ul>
+      </div>
+      <figure>
+        <button class="shot" data-full="assets/img/carteira-alertas.webp" data-caption="Carteira com os alertas por empresa: certificado vencendo, captura parada, mês sem NFS-e tomada e NFS-e canceladas, substituídas ou retroativas.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Robonotas · Carteira</span></span>
+          <img src="assets/img/carteira-alertas-800.webp" srcset="assets/img/carteira-alertas-800.webp 800w, assets/img/carteira-alertas.webp 1400w" sizes="(min-width: 1000px) 640px, 100vw" width="800" height="405" loading="lazy" alt="Carteira do Robonotas com cartões de alertas e a lista de alertas por empresa, com dados fictícios de demonstração."></span>
+        </button>
+        <figcaption>Alertas por empresa, numa tela só. Clique para ampliar.</figcaption>
+      </figure>
+    </div>
+    <div class="cart-shots">
+      <figure>
+        <button class="shot" data-full="assets/img/carteira-simples.webp" data-caption="Quadro do Simples Nacional e do MEI na Carteira, com o percentual do sublimite ou do limite e a projeção do ano.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Carteira · Simples Nacional e MEI</span></span>
+          <img src="assets/img/carteira-simples-800.webp" srcset="assets/img/carteira-simples-800.webp 800w, assets/img/carteira-simples.webp 1650w" sizes="(min-width: 1000px) 1100px, 100vw" width="800" height="119" loading="lazy" alt="Quadro do Simples Nacional e do MEI na Carteira, com empresas de demonstração perto do limite."></span>
+        </button>
+        <figcaption><strong>Simples Nacional e MEI.</strong> Quem está perto do sublimite ou do limite, com a projeção do ano.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5a. NOVIDADES: MARGEM ESTIMADA E PREÇOS DE COMPRA -->
+<section class="sec sec--soft" id="novidades" aria-labelledby="nov-t">
+  <div class="wrap">
+    <p class="eyebrow">Margem estimada e Preços de compra</p>
+    <h2 id="nov-t">Margem estimada e alta de custos do cliente do varejo, sem planilha paralela</h2>
+    <p class="sub">Duas abas do Analytics usam as notas que o Robonotas já capta para mostrar a margem estimada de cada produto e onde o custo de compra subiu. Assim o escritório oferece ao cliente do varejo uma visão de margem estimada e de alta de custos, sem planilha paralela e sem digitar nada.</p>
+
+    <div class="nov">
+      <article class="nov__card">
+        <span class="badge">Aba do Analytics</span>
+        <h3>Margem estimada: quanto sobra em cada produto</h3>
+        <p>Compara o custo de compra com o preço de venda de cada produto, ligando os dois pelo código de barras (GTIN). Assim o mesmo item é reconhecido mesmo com descrições diferentes no fornecedor e no caixa. As compras vêm das NF-e de entrada e as vendas, das notas de venda já no Robonotas.</p>
+        <ul class="checks">
+          <li>Custo médio, preço médio, quantidade, valor vendido e margem de cada produto</li>
+          <li>Margem geral do período, ponderada pelo valor vendido</li>
+          <li>Lista “Produtos para conferir”: margem negativa, margem acima de 90% ou unidade suspeita, fora da margem geral</li>
+          <li>Quadro “Regras do cálculo” na aba e na planilha</li>
+          <li>Exportação em XLSX para analisar ou enviar ao cliente</li>
+          <li>Liberada com pelo menos 30 produtos com compra e venda no período</li>
+        </ul>
+        <p class="nov__aviso"><strong>É uma estimativa.</strong> A margem estimada orienta decisões de preço e compra, mas não substitui o controle de estoque nem a apuração contábil. Não entram créditos de impostos, perdas, quebras e brindes, estoque comprado antes do período nem compras sem código de barras na nota.</p>
+      </article>
+      <article class="nov__card">
+        <span class="badge">Aba do Analytics</span>
+        <h3>Preços de compra: veja onde o custo subiu</h3>
+        <p>Mostra o custo unitário de cada produto comprado para revenda e compara cada compra com a anterior do mesmo produto, com o mesmo fornecedor, buscando até 24 meses antes do período.</p>
+        <ul class="checks">
+          <li>Marca “alta” quando o custo unitário sobe 10% ou mais, e filtro “só com alta”</li>
+          <li>Custo unitário com IPI, ICMS-ST e a parte do frete, seguro e outras despesas da nota, menos o desconto</li>
+          <li>Clique no produto para ver o histórico: gráfico do custo por fornecedor e link para cada nota</li>
+          <li>Quadro “Regras do cálculo” e planilha precos.xlsx</li>
+        </ul>
+        <p class="nov__dica">Um bom ponto de partida para o cliente negociar com fornecedores ou revisar preços de venda.</p>
+      </article>
+    </div>
+
+    <div class="nov__shots">
+      <figure>
+        <button class="shot" data-full="assets/img/precos-lista.webp" data-caption="Aba Preços de compra da empresa de demonstração (dados fictícios): indicadores do período e custo unitário por produto, com a compra anterior, a variação e a marca “alta”. Os produtos com alta aparecem primeiro.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Analytics · Preços de compra</span></span>
+          <img src="assets/img/precos-lista-800.webp" width="800" height="290" loading="lazy" alt="Aba Preços de compra com indicadores de produtos comprados, compras com anterior para comparar e altas de 10% ou mais, e a tabela de custo unitário por produto com última compra, compra anterior, variação e marca alta, com dados fictícios da empresa de demonstração."></span>
+        </button>
+        <figcaption><strong>Preços de compra.</strong> Indicadores do período e custo unitário por produto, com os produtos em alta primeiro.</figcaption>
+      </figure>
+      <figure>
+        <button class="shot" data-full="assets/img/precos-produto.webp" data-caption="Histórico de um produto na aba Preços de compra (dados fictícios da empresa de demonstração): última compra, variação contra a compra anterior e gráfico do custo unitário por data de compra, com uma linha por fornecedor.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Preços de compra · Produto</span></span>
+          <img src="assets/img/precos-produto-800.webp" width="800" height="436" loading="lazy" alt="Página de um produto na aba Preços de compra com a última compra no período, a variação da última compra, o número de compras e fornecedores e o gráfico do custo unitário por data de compra, com dados fictícios."></span>
+        </button>
+        <figcaption><strong>Histórico do produto.</strong> Últimas compras, variação e gráfico do custo unitário por data, com uma linha por fornecedor.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CAPTAÇÃO E FUNCIONALIDADES -->
 <section class="sec" id="funcionalidades" aria-labelledby="func-t">
   <div class="wrap">
-    <p class="eyebrow">Funcionalidades</p>
-    <h2 id="func-t">Tudo o que o fiscal precisa para receber, organizar e entregar</h2>
+    <p class="eyebrow">Captação e organização</p>
+    <h2 id="func-t">E sim, a captação automática já vem resolvida junto.</h2>
+    <p class="sub">Os XML chegam sozinhos, ficam organizados por empresa e saem prontos para entregar. É essa base que alimenta a conferência fiscal, as retenções, o IBS/CBS e o analytics.</p>
 
     <div class="feature-main">
       <div>
@@ -204,17 +468,32 @@
         <ul class="doclist">
           <li><strong>NF-e (55) recebidas</strong> <span>Notas de entrada pela SEFAZ / Ambiente Nacional. Quando chega só o resumo, ele é trocado pelo XML completo depois.</span></li>
           <li><strong>CT-e (57) e CT-e OS (67)</strong> <span>Conhecimentos em que a empresa participa, por exemplo como tomadora.</span></li>
-          <li><strong>NFS-e padrão nacional</strong> <span>Emitidas e tomadas, pelo Ambiente de Dados Nacional (municípios que usam o padrão nacional).</span></li>
-          <li><strong>NFC-e (65)</strong> <span>Emitidas por empresas de São Paulo.</span></li>
+          <li><strong>NFS-e padrão nacional</strong> <span>Emitidas e tomadas, pelo Ambiente de Dados Nacional (municípios que usam o padrão nacional). Compatível com o novo layout da NFS-e nacional.</span></li>
+          <li><strong>NFS-e da Nota Paulistana</strong> <span>Para empresas de São Paulo com certificado próprio, o Robonotas busca as NFS-e emitidas e recebidas direto na Prefeitura de São Paulo. Isso ajuda a trazer notas do portal municipal que não chegam ao Ambiente Nacional.</span></li>
+          <li><strong>NFS-e por procuração</strong> <span>A contabilidade pode buscar as NFS-e do cliente no Sistema Nacional com o próprio certificado, desde que o cliente conceda a procuração eletrônica da NFS-e. Por procuração, só a NFS-e é buscada. NF-e, CT-e e NFC-e continuam precisando do certificado da própria empresa.</span></li>
           <li><strong>Eventos vinculados</strong> <span>Cancelamentos e cartas de correção ligados à nota certa.</span></li>
         </ul>
       </div>
       <figure>
         <button class="shot" data-full="assets/img/demo-documentos.webp" data-caption="Lista de documentos de todos os tipos, com filtros por empresa, período, tipo e papel, e download de XML e PDF.">
           <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Robonotas · Documentos</span></span>
-          <img src="assets/img/demo-documentos-800.webp" width="800" height="571" loading="lazy" alt="Lista de documentos do Robonotas com NF-e, NFC-e, CT-e e NFS-e da empresa de demonstração, mostrando emissão, tipo, número, emitente, destinatário, valor e links de XML e PDF."></span>
+          <img src="assets/img/demo-documentos-800.webp" width="800" height="535" loading="lazy" alt="Lista de documentos do Robonotas com NF-e, NFC-e, CT-e e NFS-e da empresa de demonstração, mostrando emissão, tipo, número, emitente, destinatário, valor e links de XML e PDF."></span>
         </button>
         <figcaption>Todos os documentos da empresa em uma lista só, com filtros e download de XML/PDF.</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-main">
+      <div>
+        <h3>Nota Paulistana das empresas de São Paulo</h3>
+        <p>Para empresas de São Paulo com certificado próprio, o Robonotas busca as NFS-e emitidas e recebidas direto na Prefeitura de São Paulo. Isso ajuda a trazer notas do portal municipal que não chegam ao Ambiente Nacional. Essas notas aparecem com o selo “Nota Paulistana” e podem ser filtradas pela origem.</p>
+      </div>
+      <figure>
+        <button class="shot" data-full="assets/img/nfse-nota-paulistana.webp" data-caption="Lista de NFS-e com o selo Nota Paulistana nas notas buscadas na Prefeitura de São Paulo, e o filtro de origem.">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Robonotas · NFS-e</span></span>
+          <img src="assets/img/nfse-nota-paulistana-800.webp" srcset="assets/img/nfse-nota-paulistana-800.webp 800w, assets/img/nfse-nota-paulistana.webp 1440w" sizes="(min-width: 1000px) 640px, 100vw" width="800" height="248" loading="lazy" alt="Lista de NFS-e de demonstração com notas marcadas com o selo Nota Paulistana e o filtro Origem."></span>
+        </button>
+        <figcaption>NFS-e da Nota Paulistana, com selo e filtro de origem. Clique para ampliar.</figcaption>
       </figure>
     </div>
 
@@ -234,6 +513,10 @@
       <article class="card">
         <h3>Aviso de certificado vencendo</h3>
         <p>Alerta por e-mail 60 e 30 dias antes do vencimento do A1, com link para enviar o certificado renovado pelo painel.</p>
+      </article>
+      <article class="card">
+        <h3>Aviso quando outro sistema consulta o CNPJ</h3>
+        <p>O painel avisa quando outro sistema pode estar consultando o CNPJ na SEFAZ. Assim o escritório fica sabendo de uma consulta que pode fazer notas não chegarem ao Robonotas.</p>
       </article>
       <article class="card">
         <h3>Painel de consultas SEFAZ/ADN</h3>
@@ -284,150 +567,33 @@
   </div>
 </section>
 
-<!-- 5. ANALYTICS -->
-<section class="sec sec--dark" id="analytics" aria-labelledby="ana-t">
+<!-- 8. COMO FUNCIONA -->
+<section class="sec sec--soft" id="como-funciona" aria-labelledby="como-t">
   <div class="wrap">
-    <p class="eyebrow eyebrow--light">Analytics por empresa</p>
-    <h2 id="ana-t">Entenda o mês do cliente antes de fechar</h2>
-    <p class="sub">Os XML já estão lá, então o Robonotas transforma tudo em números para o contador. Filtre por empresa, por período (mês, trimestre, ano ou intervalo) e por entrada/saída. A natureza de cada nota é identificada pelo CFOP e pela finalidade da nota.</p>
-    <ul class="checks checks--light checks--cols">
-      <li>Faturamento líquido: vendas menos devoluções de venda</li>
-      <li>Compras líquidas: compras menos devoluções de compra</li>
-      <li>Remessas, transferências e outras naturezas fora dos totais, em card próprio</li>
-      <li>Comparação com o mês anterior e o mesmo mês do ano anterior</li>
-      <li>Tributos destacados, tributos retidos e IBS/CBS por mês</li>
-      <li>Rankings top 10 em XLSX, sem devoluções e remessas (com opção de incluir)</li>
-    </ul>
-    <div class="gallery">
-      <figure>
-        <button class="shot" data-full="assets/img/conf-totais.webp" data-caption="Visão geral com totais líquidos: faturamento = vendas − devoluções de venda; compras = compras − devoluções de compra; remessas, transferências e outras naturezas em card próprio. Comparação com o mês anterior e com o mesmo mês do ano anterior.">
-          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Analytics · Visão geral</span></span>
-          <img src="assets/img/conf-totais-800.webp" width="800" height="753" loading="lazy" alt="Visão geral do analytics com faturamento líquido e compras líquidas comparados ao mês anterior e ao mesmo mês do ano anterior, e card de remessas e transferências fora dos totais."></span>
-        </button>
-        <figcaption><strong>Totais líquidos.</strong> Devoluções descontadas, remessas e transferências à parte, com comparação automática com o mês anterior e o mesmo mês do ano anterior.</figcaption>
-      </figure>
-      <figure>
-        <button class="shot" data-full="assets/img/demo-analytics-rankings.webp" data-caption="Rankings top 10: fornecedores, clientes, produtos por valor e quantidade (com NCM), serviços, prestadores, transportadoras e municípios/UF. Todos exportáveis em XLSX.">
-          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Analytics · Rankings</span></span>
-          <img src="assets/img/demo-analytics-rankings-800.webp" width="800" height="657" loading="lazy" alt="Rankings do analytics com top 10 fornecedores, prestadores de serviço, clientes e tomadores da empresa de demonstração."></span>
-        </button>
-        <figcaption><strong>Rankings top 10.</strong> Fornecedores, clientes, produtos (com NCM), serviços, prestadores, transportadoras e municípios/UF.</figcaption>
-      </figure>
-      <figure>
-        <button class="shot" data-full="assets/img/demo-analytics-insights.webp" data-caption="Insights automáticos: variação acima do limite configurado, concentração, fornecedores e clientes novos, notas só com resumo e notas fora do prazo de ciência.">
-          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Analytics · Insights</span></span>
-          <img src="assets/img/demo-analytics-insights-800.webp" width="800" height="579" loading="lazy" alt="Tela de insights com alerta de variação do faturamento acima de 30%, concentração em um prestador de serviço, fornecedor novo no período e os indicadores de notas só com resumo e fora do prazo de ciência."></span>
-        </button>
-        <figcaption><strong>Insights automáticos.</strong> Fornecedor ou cliente novo, variação de ±30% (configurável), concentração, notas só com resumo e fora do prazo de ciência.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- 5b. CONFERÊNCIA FISCAL -->
-<section class="sec" id="conferencia" aria-labelledby="conf-t">
-  <div class="wrap">
-    <p class="eyebrow">Novo no Analytics · Conferência fiscal</p>
-    <h2 id="conf-t">Saiba o que vale conferir nos XML antes de fechar o mês</h2>
-    <p class="sub">A Conferência fiscal é uma aba do Analytics. Por empresa e período, ela lê os XML de entrada e de saída e aponta o que merece um segundo olhar. São 10 verificações em 6 temas.</p>
-
-    <div class="feature-main conf">
-      <div>
-        <ul class="doclist">
-          <li><strong>ICMS-ST</strong> <span>ST destacado com CFOP que não é de ST, e CFOP de ST sem ICMS-ST.</span></li>
-          <li><strong>CFOP x UF</strong> <span>CFOP incompatível com a UF ou com o destino da operação (interna ou interestadual).</span></li>
-          <li><strong>Alíquota e DIFAL</strong> <span>Alíquota interestadual fora do padrão, venda interestadual a não contribuinte sem DIFAL e compra interestadual de uso e consumo ou ativo (DIFAL na entrada).</span></li>
-          <li><strong>Revenda x uso e consumo</strong> <span>Compra que parece de uso e consumo ou ativo. Não aponta quando a empresa também vende o item.</span></li>
-          <li><strong>NCM</strong> <span>NCM ausente ou inválido.</span></li>
-          <li><strong>Cancelamentos e duplicidades</strong> <span>Cancelamento fora do prazo ou em outro mês, e possíveis notas duplicadas.</span></li>
-        </ul>
-      </div>
-      <figure>
-        <button class="shot" data-full="assets/img/conf-visao.webp" data-caption="Conferência fiscal: os 6 temas com a contagem de apontamentos por severidade e, abaixo, o detalhe de cada análise com o encontrado e o esperado.">
-          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Analytics · Conferência fiscal</span></span>
-          <img src="assets/img/conf-visao-800.webp" srcset="assets/img/conf-visao-800.webp 800w, assets/img/conf-visao.webp 1500w" sizes="(min-width: 1000px) 640px, 100vw" width="800" height="641" loading="lazy" alt="Aba Conferência fiscal do Robonotas com cartões por tema (ICMS-ST, CFOP x UF, Alíquota/DIFAL, Revenda x uso e consumo, NCM, Cancelamentos e duplicidades) e a tabela de um apontamento de ICMS-ST destacado com CFOP sem ST."></span>
-        </button>
-        <figcaption>Os 6 temas em cartões, com a contagem por severidade. Clique para ampliar.</figcaption>
-      </figure>
-    </div>
-
-    <div class="sev" aria-label="Severidades dos apontamentos">
-      <span class="sev__t">Cada apontamento tem uma severidade:</span>
-      <span class="chip chip--err">erro provável</span>
-      <span class="chip chip--ver">verificar</span>
-      <span class="chip chip--sug">sugestão</span>
-    </div>
-
-    <div class="details">
-      <figure>
-        <button class="shot" data-full="assets/img/conf-difal.webp" data-caption="Venda interestadual a não contribuinte sem DIFAL: o que foi encontrado na nota e o que era esperado.">
-          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Alíquota e DIFAL</span></span>
-          <img src="assets/img/conf-difal.webp" width="1500" height="213" loading="lazy" alt="Apontamento de venda interestadual a não contribuinte sem DIFAL, com severidade erro provável, documento, contraparte, CFOP, encontrado e esperado."></span>
-        </button>
-        <figcaption><strong>Encontrado x esperado.</strong> Cada apontamento mostra a nota, o que foi encontrado e o que era esperado, com link para a nota e o DANFE.</figcaption>
-      </figure>
-      <figure>
-        <button class="shot" data-full="assets/img/conf-duplic.webp" data-caption="Possíveis duplicidades: mesmo número de nota em chaves diferentes.">
-          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Cancelamentos e duplicidades</span></span>
-          <img src="assets/img/conf-duplic.webp" width="1500" height="316" loading="lazy" alt="Apontamento de possíveis notas duplicadas: mesma nota em duas chaves diferentes, com severidade erro provável."></span>
-        </button>
-        <figcaption><strong>Possíveis duplicidades.</strong> A mesma nota em chaves diferentes aparece antes de virar retrabalho.</figcaption>
-      </figure>
-      <figure>
-        <button class="shot" data-full="assets/img/conf-dispensa.webp" data-caption="Apontamentos de revenda x uso e consumo com a opção “mostrar dispensados”: o apontamento dispensado fica visível, com o registro de quem dispensou.">
-          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Revenda x uso e consumo</span></span>
-          <img src="assets/img/conf-dispensa.webp" width="1500" height="363" loading="lazy" alt="Apontamentos de compra que parece uso e consumo ou ativo, com um apontamento dispensado exibido pela opção mostrar dispensados."></span>
-        </button>
-        <figcaption><strong>Dispensa com motivo.</strong> Dispense um apontamento informando o motivo; fica registrado quem dispensou, e dá para ver de novo em “mostrar dispensados”.</figcaption>
-      </figure>
-    </div>
-
-    <ul class="checks checks--cols conf__checks">
-      <li>Por empresa e período, nos XML de entrada e saída</li>
-      <li>Exporta CSV por análise e XLSX com todas</li>
-      <li>Cada contabilidade vê só as próprias empresas</li>
-    </ul>
-    <p class="note"><strong>Apoio à conferência, não substitui a revisão do contador.</strong> A Conferência fiscal usa regras gerais e não considera regimes especiais nem benefícios por UF. Ela aponta o que vale conferir; a análise e a decisão continuam com o seu escritório.</p>
-  </div>
-</section>
-
-<!-- 5c. RETENÇÕES E IBS/CBS -->
-<section class="sec sec--soft" id="tributos" aria-labelledby="trib-t">
-  <div class="wrap">
-    <p class="eyebrow">Retenções e IBS/CBS</p>
-    <h2 id="trib-t">Tributos retidos e IBS/CBS sem abrir nota por nota</h2>
-    <div class="feature-main">
-      <div>
-        <ul class="doclist">
-          <li><strong>Selo “Ret.” nas listas</strong> <span>Nas listas de NF-e, NFS-e, CT-e e Documentos, só nas notas com retenção. Ao passar o mouse, aparece cada imposto retido com base, percentual e valor.</span></li>
-          <li><strong>Cada retenção identificada</strong> <span>ISS retido, IRRF, INSS/CP, PIS, COFINS, CSLL, PIS/COFINS/CSLL somados na NFS-e nacional e ICMS-ST retido no CT-e.</span></li>
-          <li><strong>Filtro “Com retenção”</strong> <span>Liste só as notas com retenção, direto nas listas.</span></li>
-          <li><strong>Quadros no Analytics</strong> <span>“Tributos destacados” e “Tributos retidos”, de saídas e entradas, por empresa e período.</span></li>
-        </ul>
-      </div>
-      <figure>
-        <button class="shot" data-full="assets/img/ret-selo.webp" data-caption="Lista de NFS-e com o selo “Ret.” nas notas com retenção e o detalhe ao passar o mouse: cada imposto retido com base, percentual e valor.">
-          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Robonotas · NFS-e</span></span>
-          <img src="assets/img/ret-selo-800.webp" srcset="assets/img/ret-selo-800.webp 800w, assets/img/ret-selo.webp 1500w" sizes="(min-width: 1000px) 640px, 100vw" width="800" height="427" loading="lazy" alt="Lista de NFS-e com o selo Ret. e a caixa de detalhe mostrando INSS retido, PIS/COFINS/CSLL retidos, ISS retido pelo tomador e IRRF retido, com base, percentual e valor."></span>
-        </button>
-        <figcaption>Selo “Ret.” com o detalhe de cada retenção ao passar o mouse.</figcaption>
-      </figure>
-    </div>
-
-    <div class="ibs">
-      <div class="ibs__txt">
-        <span class="badge">Reforma tributária</span>
-        <h3>IBS e CBS por mês</h3>
-        <p>O quadro “IBS e CBS por mês” mostra o IBS UF, o IBS Municipal e a CBS destacados nas notas, de saídas e entradas. As colunas de retenção e de IBS/CBS também entram na planilha do ZIP e no bloco de tributos da API, e o IBS/CBS aparece no DACTE.</p>
-      </div>
-      <figure>
-        <button class="shot" data-full="assets/img/ret-tributos.webp" data-caption="Quadros do Analytics: Tributos destacados (incluindo IBS UF, IBS Município e CBS), Tributos retidos de saídas e entradas, e IBS e CBS por mês.">
-          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">Analytics · Tributos</span></span>
-          <img src="assets/img/ret-tributos-800.webp" srcset="assets/img/ret-tributos-800.webp 800w, assets/img/ret-tributos.webp 1500w" sizes="(min-width: 1000px) 700px, 100vw" width="800" height="401" loading="lazy" alt="Quadros de tributos destacados, tributos retidos (saídas e entradas) e IBS e CBS por mês, com IBS UF, IBS Municipal e CBS."></span>
-        </button>
-        <figcaption>Tributos destacados, tributos retidos e IBS/CBS por mês, lado a lado.</figcaption>
-      </figure>
-    </div>
+    <p class="eyebrow">Como funciona</p>
+    <h2 id="como-t">Configure uma vez. O robô cuida do resto.</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="step__n" aria-hidden="true">1</span>
+        <h3>Comece pelo teste ou cadastre a empresa</h3>
+        <p>Para testar, comece importando um XML ou ZIP de um cliente pelo painel, sem precisar enviar o certificado A1 de toda a carteira. Para a captação automática, informe o CNPJ e envie o certificado A1 pelo próprio painel. Nada de mandar certificado por e-mail.</p>
+      </li>
+      <li class="step">
+        <span class="step__n" aria-hidden="true">2</span>
+        <h3>O robô capta sozinho</h3>
+        <p>Várias vezes ao dia, o Robonotas consulta a SEFAZ e o Ambiente Nacional, respeitando os limites de consulta para evitar bloqueio.</p>
+      </li>
+      <li class="step">
+        <span class="step__n" aria-hidden="true">3</span>
+        <h3>Tudo organizado no painel</h3>
+        <p>XML, PDF e eventos (cancelamentos, cartas de correção) ficam vinculados a cada nota, por empresa, tipo e entrada/saída.</p>
+      </li>
+      <li class="step">
+        <span class="step__n" aria-hidden="true">4</span>
+        <h3>Exporte, analise e confira</h3>
+        <p>Baixe o ZIP do mês com XML, PDF e planilhas, ou abra o analytics da empresa e a Carteira: totais, tributos, retenções, apontamentos da conferência fiscal e alertas por empresa.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -474,23 +640,34 @@
   </div>
 </section>
 
-<!-- 8. PREÇOS -->
+<!-- 9. PREÇOS -->
 <section class="sec" id="precos" aria-labelledby="preco-t">
   <div class="wrap">
     <p class="eyebrow">Preços</p>
-    <h2 id="preco-t">Preço por CNPJ. Notas ilimitadas.</h2>
-    <p class="sub">Cobrança mensal por empresa monitorada. Quanto mais CNPJs, menor o preço, e o valor da faixa vale para todos os CNPJs.</p>
-    <div class="price-banner">
-      <strong>Sem limite de notas e com conferência fiscal inclusa</strong>
-      <span>Cada empresa pode ter quantas notas tiver no mês: o preço é só por CNPJ, sem cobrança por volume.</span>
+    <h2 id="preco-t">Tudo isso incluso no mesmo valor</h2>
+    <p class="sub">Um preço único por CNPJ monitorado, sem limite de notas e sem cobrar a conferência fiscal à parte.</p>
+
+    <div class="incluso-box">
+      <ul class="checks checks--cols">
+        <li>Captação automática sem limite de notas</li>
+        <li>Conferência fiscal, com apontamentos exportáveis</li>
+        <li>Visão de retenções e de IBS/CBS</li>
+        <li>Analytics para o contador: rankings, margem estimada e preços de compra</li>
+        <li>Carteira com alertas por empresa</li>
+        <li>Aviso de Simples Nacional e MEI perto do limite</li>
+        <li>Importação manual de XML/ZIP</li>
+        <li>PDFs gerados a partir do XML: DANFE, DACTE e DANFSe</li>
+        <li>Alertas de vencimento do certificado A1</li>
+        <li>Vários usuários, cada um com suas empresas e permissões</li>
+      </ul>
     </div>
+
     <div class="pricing">
-      <div class="tiers" role="table" aria-label="Faixas de preço por CNPJ">
-        <div class="tier" role="row"><span role="cell" class="tier__range">Até 50 CNPJs</span><span role="cell" class="tier__price">R$ 5,00 <small>/CNPJ/mês</small></span></div>
-        <div class="tier" role="row"><span role="cell" class="tier__range">51 a 200 CNPJs</span><span role="cell" class="tier__price">R$ 4,00 <small>/CNPJ/mês</small></span></div>
-        <div class="tier" role="row"><span role="cell" class="tier__range">201 a 500 CNPJs</span><span role="cell" class="tier__price">R$ 3,00 <small>/CNPJ/mês</small></span></div>
-        <div class="tier" role="row"><span role="cell" class="tier__range">Acima de 500 CNPJs</span><span role="cell" class="tier__price tier__price--q">Sob consulta</span></div>
-        <p class="tiers__note"><strong>O valor da faixa vale para todos os CNPJs.</strong> Exemplos: 100 CNPJs = 100 × R$ 4,00 = <strong>R$ 400,00/mês</strong>; 300 CNPJs = 300 × R$ 3,00 = <strong>R$ 900,00/mês</strong>. Mensalidade mínima de R$ 99,00. No <strong>plano anual</strong>, o pagamento continua mensal, com <strong>10% de desconto</strong> na mensalidade e <strong>implantação isenta</strong>.</p>
+      <div class="tiers flat">
+        <p class="flat__label">Preço único</p>
+        <p class="flat__price"><strong>R$ 3,00</strong> <span>/ CNPJ / mês</span></p>
+        <p class="flat__min">Mensalidade mínima de R$ 99,00. Acima de 500 CNPJs: sob consulta.</p>
+        <p class="tiers__note">Exemplos: 100 CNPJs = 100 × R$ 3,00 = <strong>R$ 300,00/mês</strong>. Com até 33 CNPJs, vale a mensalidade mínima de <strong>R$ 99,00/mês</strong>. No <strong>plano anual</strong>, o pagamento continua mensal, com <strong>10% de desconto</strong> na mensalidade e <strong>implantação isenta</strong>.</p>
         <div class="tiers__extra">
           <div><span>Implantação</span><strong>R$ 347,00</strong><small>no plano mensal, cobrada uma vez; isenta no plano anual</small></div>
           <div><span>Fidelidade</span><strong>Sem fidelidade</strong><small>Mensal: cancele com aviso prévio de 30 dias. Anual: cancelar desliga a renovação automática, sem aviso prévio.</small></div>
@@ -507,20 +684,17 @@
           <label><input type="radio" name="plano" value="anual"><span>Anual <em>−10% + implantação isenta</em></span></label>
         </fieldset>
         <div class="calc__out" aria-live="polite">
-          <div><span>Mensalidade</span><strong id="out-mes">R$ 400,00</strong></div>
+          <div><span>Mensalidade</span><strong id="out-mes">R$ 300,00</strong></div>
           <div><span>Implantação</span><strong id="out-imp">R$ 347,00</strong></div>
-          <p id="out-det" class="calc__det">100 × R$ 4,00 (faixa de 51 a 200 CNPJs) = R$ 400,00/mês. Implantação de R$ 347,00, cobrada uma vez.</p>
+          <p id="out-det" class="calc__det">100 × R$ 3,00 = R$ 300,00/mês. Implantação de R$ 347,00, cobrada uma vez.</p>
         </div>
         <a class="btn btn--block" data-wa href="https://wa.me/551239500730">Falar com a Robolabs</a>
       </form>
     </div>
     <ul class="checks checks--cols incl">
-      <li>Todas as funcionalidades atuais incluídas</li>
-      <li>Vários usuários, cada um com suas empresas</li>
-      <li>Analytics e ZIP mensal</li>
-      <li>Conferência fiscal, retenções e IBS/CBS</li>
-      <li>API REST somente leitura</li>
       <li>Suporte por WhatsApp e e-mail</li>
+      <li>API REST somente leitura</li>
+      <li>Sem fidelidade</li>
     </ul>
   </div>
 </section>
@@ -533,11 +707,11 @@
     <div class="faq">
       <details>
         <summary>Quais documentos o Robonotas capta automaticamente?</summary>
-        <p>NF-e (modelo 55) recebidas pela empresa; CT-e (57) e CT-e OS (67) em que a empresa participa, por exemplo como tomadora; NFS-e do padrão nacional, emitidas e tomadas; NFC-e (65) emitidas por empresas de São Paulo; e os eventos dessas notas, como cancelamentos e cartas de correção.</p>
+        <p>NF-e (modelo 55) recebidas pela empresa; CT-e (57) e CT-e OS (67) em que a empresa participa, por exemplo como tomadora; NFS-e do padrão nacional, emitidas e tomadas; NFS-e da Nota Paulistana, emitidas e recebidas, para empresas de São Paulo com certificado próprio; e os eventos dessas notas, como cancelamentos e cartas de correção.</p>
       </details>
       <details>
         <summary>A NFS-e funciona para qualquer município?</summary>
-        <p>Não. A NFS-e é captada pelo Ambiente de Dados Nacional, então funciona apenas para municípios que usam o padrão nacional da NFS-e. Notas de municípios com sistema próprio não chegam por esse caminho.</p>
+        <p>A NFS-e do padrão nacional é captada pelo Ambiente de Dados Nacional, para os municípios que usam esse padrão. Para empresas de São Paulo com certificado próprio, o Robonotas também busca as NFS-e da Nota Paulistana direto na Prefeitura de São Paulo. Isso ajuda a trazer notas emitidas no portal municipal que não chegam ao Ambiente Nacional. Nos demais municípios com sistema próprio, a nota não chega por esses caminhos.</p>
       </details>
       <details>
         <summary>E as NF-e de saída emitidas pelo cliente?</summary>
@@ -549,7 +723,7 @@
       </details>
       <details>
         <summary>Que certificado eu preciso?</summary>
-        <p>O certificado digital A1 de cada empresa, enviado pelo próprio painel. O Robonotas avisa por e-mail 60 e 30 dias antes do vencimento, com link para enviar o certificado renovado.</p>
+        <p>O certificado digital A1 de cada empresa, enviado pelo próprio painel. O Robonotas avisa por e-mail 60 e 30 dias antes do vencimento, com link para enviar o certificado renovado. Para a NFS-e, a contabilidade também pode usar o próprio certificado, desde que o cliente conceda a procuração eletrônica da NFS-e. Por procuração, só a NFS-e é buscada. NF-e, CT-e e NFC-e continuam precisando do certificado da própria empresa. A busca da Nota Paulistana também usa o certificado próprio da empresa de São Paulo.</p>
       </details>
       <details>
         <summary>A empresa corre risco de bloqueio na SEFAZ?</summary>
@@ -557,19 +731,31 @@
       </details>
       <details>
         <summary>O que a Conferência fiscal verifica?</summary>
-        <p>São 10 verificações em 6 temas, nos XML de entrada e saída da empresa no período: ICMS-ST (ST destacado com CFOP que não é de ST, e CFOP de ST sem ICMS-ST); CFOP x UF (CFOP incompatível com a UF ou com o destino); alíquota e DIFAL (alíquota interestadual fora do padrão, venda interestadual a não contribuinte sem DIFAL e compra interestadual de uso e consumo ou ativo); revenda x uso e consumo (compra que parece de uso e consumo ou ativo, sem apontar quando a empresa também vende o item); NCM ausente ou inválido; e cancelamentos e duplicidades (cancelamento fora do prazo ou em outro mês, e possíveis notas duplicadas). Cada apontamento vem como “erro provável”, “verificar” ou “sugestão”, e dá para exportar CSV por análise ou XLSX com todas.</p>
+        <p>Nos XML de entrada e saída da empresa no período, ela verifica: ICMS-ST (ST destacado com CFOP que não é de ST, e CFOP de ST sem ICMS-ST); CFOP x UF (CFOP incompatível com a UF ou com o destino); alíquota e DIFAL (alíquota interestadual fora do padrão, venda interestadual a não contribuinte sem DIFAL e compra interestadual de uso e consumo ou ativo); revenda x uso e consumo (compra que parece de uso e consumo ou ativo, sem apontar quando a empresa também vende o item); NCM ausente ou inválido; unidade ou quantidade da compra incoerente com a venda (por exemplo, compra em caixa e venda em unidade); cancelamentos e duplicidades (cancelamento fora do prazo ou em outro mês, e possíveis notas duplicadas); fornecedor inapto, baixado ou suspenso na Receita, nas notas de entrada (situação informativa); IBS/CBS (CST ou Código de Classificação Tributária inexistente ou fora de vigência, CST incompatível com o código e valor de IBS/CBS diferente de base vezes alíquota); Simples Nacional e MEI perto do limite; código de serviço (NFS-e prestada com item fora da lista da empresa); palavras-chave escolhidas pelo escritório; e numeração de NFC-e e NFS-e (números que faltam na sequência das notas emitidas pela empresa; a parte de NFC-e se aplica a empresas de SP). Os apontamentos ficam nas sub-abas Tudo, Produtos e Serviços. Cada apontamento vem como “erro provável”, “verificar” ou “sugestão”, e dá para exportar CSV por análise ou XLSX com todas.</p>
       </details>
       <details>
         <summary>A Conferência fiscal substitui a revisão do contador?</summary>
         <p>Não. Ela é um apoio à conferência: usa regras gerais e não considera regimes especiais nem benefícios por UF. Por isso pode apontar algo que, no caso daquela empresa, está correto, e não garante que todo erro será encontrado. Quando um apontamento não se aplica, você pode dispensá-lo informando o motivo; fica registrado quem dispensou, e a opção “mostrar dispensados” traz de volta o que foi dispensado.</p>
       </details>
       <details>
+        <summary>Para quem serve a margem estimada?</summary>
+        <p>Para empresas do varejo que emitem NFC-e, como mercados, farmácias, lojas e distribuidoras, e para os escritórios de contabilidade que as acompanham. A aba Margem estimada do Analytics compara o custo de compra com o preço de venda de cada produto pelo código de barras (GTIN), usando as NF-e de entrada e as notas de venda já no Robonotas. Ela é liberada quando há pelo menos 30 produtos com compra e venda no período. É uma estimativa: orienta decisões de preço e compra, mas não substitui o controle de estoque nem a apuração contábil.</p>
+      </details>
+      <details>
+        <summary>O que a aba Preços de compra mostra?</summary>
+        <p>O custo unitário de cada produto comprado para revenda, comparando cada compra com a anterior do mesmo produto, com o mesmo fornecedor, em até 24 meses antes do período. Quando o custo sobe 10% ou mais, o produto ganha a marca “alta”, e o filtro “só com alta” mostra só esses. Clicando no produto, você vê o histórico com o gráfico do custo por fornecedor e o link para cada nota. Dá para exportar tudo em precos.xlsx.</p>
+      </details>
+      <details>
         <summary>O Robonotas já mostra IBS e CBS?</summary>
-        <p>Sim, os valores de IBS e CBS destacados nas notas. O Analytics tem o quadro “IBS e CBS por mês”, com IBS UF, IBS Municipal e CBS. As colunas de IBS/CBS também entram na planilha do ZIP e no bloco de tributos da API, e o IBS/CBS aparece no DACTE.</p>
+        <p>Sim, os valores de IBS e CBS destacados nas notas. O Analytics tem o quadro “IBS e CBS por mês”, com IBS UF, IBS Municipal e CBS. As colunas de IBS/CBS também entram na planilha do ZIP e no bloco de tributos da API, e o IBS/CBS aparece no DACTE. O painel também tem as tabelas oficiais de CST e de Código de Classificação Tributária, com busca e planilha, e a Conferência fiscal sinaliza CST ou Código de Classificação Tributária inexistente, fora de vigência ou incompatível, para revisão.</p>
       </details>
       <details>
         <summary>Como vejo as notas com retenção?</summary>
-        <p>Nas listas de NF-e, NFS-e, CT-e e Documentos, as notas com retenção ganham o selo “Ret.”. Ao passar o mouse, você vê cada imposto retido com base, percentual e valor: ISS retido, IRRF, INSS/CP, PIS, COFINS, CSLL, PIS/COFINS/CSLL somados na NFS-e nacional e ICMS-ST retido no CT-e. Há também o filtro “Com retenção” nas listas e o quadro “Tributos retidos” no Analytics, de saídas e entradas.</p>
+        <p>Nas listas de NF-e, NFS-e, CT-e e Documentos, as notas com retenção ganham o selo “Ret.”. Ao passar o mouse, você vê cada imposto retido com base, percentual e valor: ISS retido, IRRF, INSS/CP, PIS, COFINS, CSLL, PIS/COFINS/CSLL somados na NFS-e nacional e ICMS-ST retido no CT-e. Há também o filtro “Com retenção” nas listas e o quadro “Tributos retidos” no Analytics, de saídas e entradas. As Retenções da carteira mostram, por empresa e tributo, o que cada empresa reteve nas notas recebidas e o que os clientes retiveram nas notas emitidas, no mês ou em 12 meses. A lista de notas de serviço com retenção separa prestadas e tomadas e sai em planilha.</p>
+      </details>
+      <details>
+        <summary>Consigo ver todas as empresas de uma vez?</summary>
+        <p>Sim, na Carteira. Ela mostra todas as empresas numa tela, com faturamento dos últimos 12 meses e ranking por empresa, alertas por empresa (certificado vencendo, captura parada, mês sem NFS-e tomada, NFS-e canceladas, substituídas ou retroativas), o resumo “O que mudou”, as Retenções da carteira, o quadro do Simples Nacional e do MEI e a planilha da carteira.</p>
       </details>
       <details>
         <summary>Integra com o meu sistema contábil?</summary>
@@ -585,7 +771,7 @@
       </details>
       <details>
         <summary>Como funciona a cobrança?</summary>
-        <p>Mensal, por CNPJ monitorado, sem limite de notas e com conferência fiscal inclusa. O valor da faixa vale para todos os CNPJs: até 50 CNPJs, R$ 5,00 cada; de 51 a 200, R$ 4,00 cada; de 201 a 500, R$ 3,00 cada; acima de 500, negociação direta. Por exemplo, 100 CNPJs ficam em R$ 400,00/mês. A mensalidade mínima é R$ 99,00. No plano anual, o pagamento continua mensal, com 10% de desconto na mensalidade e implantação isenta.</p>
+        <p>Mensal, por CNPJ monitorado: R$ 3,00 por CNPJ, sem limite de notas e com conferência fiscal inclusa. A mensalidade mínima é R$ 99,00, e acima de 500 CNPJs o valor é negociado diretamente. Por exemplo, 100 CNPJs ficam em R$ 300,00/mês. No plano anual, o pagamento continua mensal, com 10% de desconto na mensalidade e implantação isenta.</p>
       </details>
       <details>
         <summary>Tem taxa de implantação?</summary>
@@ -604,8 +790,8 @@
         <p>Pelo WhatsApp <a data-wa-sup href="https://wa.me/551239500730">(12) 3950-0730</a> ou pelo e-mail <a href="mailto:suporte@robolabs.digital">suporte@robolabs.digital</a>.</p>
       </details>
       <details>
-        <summary>Como é a demonstração?</summary>
-        <p>É ao vivo, com uma contabilidade de teste: você vê o painel, os documentos, o analytics, a conferência fiscal e o ZIP do mês funcionando de verdade, e tira suas dúvidas com a nossa equipe.</p>
+        <summary>Posso testar com os XML de um cliente?</summary>
+        <p>Sim. Envie um ZIP de XMLs de 1 cliente, ou de 3 a 5 CNPJs, e veja o painel na prática com dados do seu escritório: os apontamentos da conferência fiscal, as retenções, o IBS/CBS e a margem estimada. Como o Robonotas aceita importação manual de XML/ZIP, não é preciso enviar o certificado A1 de toda a carteira para começar. Se preferir, a demonstração também pode ser ao vivo, com uma contabilidade de teste.</p>
       </details>
     </div>
   </div>
@@ -614,13 +800,13 @@
 <!-- 10. CTA FINAL -->
 <section class="cta-final" id="contato" aria-labelledby="cta-t">
   <div class="wrap cta-final__in">
-    <h2 id="cta-t">Veja o Robonotas funcionando com uma contabilidade de teste</h2>
-    <p>Agende uma demonstração ao vivo. Em poucos minutos você vê como os XML chegam sozinhos, o que a conferência fiscal aponta e como fica o fechamento do mês.</p>
+    <h2 id="cta-t">Envie um ZIP de XMLs de 1 cliente e veja o painel na prática</h2>
+    <p>Ou teste com 3 a 5 CNPJs. Como o Robonotas importa XML e ZIP pelo painel, você não precisa enviar o certificado A1 de toda a carteira antes: veja os apontamentos da conferência fiscal, as retenções, o IBS/CBS e a margem estimada com dados do seu próprio escritório.</p>
     <p class="cta-final__garantia">Garantia de 7 dias: desistiu, o dinheiro volta (direito de arrependimento do Código de Defesa do Consumidor).</p>
     <div class="ctas ctas--center">
-      <a class="btn btn--light" data-wa href="https://wa.me/551239500730">Agendar pelo WhatsApp</a>
+      <a class="btn btn--light" data-wa-teste href="https://wa.me/551239500730">Enviar ZIP pelo WhatsApp</a>
       <a class="btn btn--outline-light" href="tel:+551239500730">Ligar (12) 3950-0730</a>
-      <a class="btn btn--outline-light" href="mailto:contato@robolabs.com.br?subject=Demonstra%C3%A7%C3%A3o%20do%20Robonotas">contato@robolabs.com.br</a>
+      <a class="btn btn--outline-light" href="mailto:contato@robolabs.com.br?subject=Teste%20do%20Robonotas%20com%20XML%20de%20um%20cliente">contato@robolabs.com.br</a>
     </div>
   </div>
 </section>

@@ -1,25 +1,27 @@
 # Robonotas
 
-> O Robonotas, da Robolabs, é um sistema web para escritórios de contabilidade que busca sozinho NF-e, CT-e, NFS-e e NFC-e das empresas atendidas, usando o certificado A1 de cada uma, várias vezes ao dia na SEFAZ e no Ambiente Nacional. Tudo fica organizado no painel, com ZIP do mês, analytics por empresa, conferência fiscal, retenções e IBS/CBS. Cobrança por CNPJ, a partir de R$ 3,00 por CNPJ, sem limite de notas e com conferência fiscal inclusa.
+> O Robonotas, da Robolabs, é um sistema web para escritórios de contabilidade que vai além de baixar XML: com os XML captados sozinhos (NF-e de entrada, CT-e e NFS-e do padrão nacional e, para empresas de São Paulo com certificado próprio, NFS-e da Nota Paulistana, usando o certificado A1 de cada empresa, várias vezes ao dia na SEFAZ e no Ambiente Nacional), entrega conferência fiscal, retenções, visão mensal de IBS/CBS, analytics por empresa, carteira, margem estimada e preços de compra. Tudo fica organizado no painel, com ZIP do mês. Preço único de R$ 3,00 por CNPJ/mês, sem limite de notas e com conferência fiscal inclusa.
 
 ## Para quem é
 
-- Escritórios de contabilidade que precisam receber, organizar e entregar os XML das empresas que atendem, sem baixar nota por nota em vários portais.
+- Escritórios de contabilidade que querem mais do que ter os XML na pasta: conferir os XML antes do fechamento, ver retenções e IBS/CBS sem abrir nota por nota e responder ao cliente sobre margem estimada e alta nos preços de compra.
 - Vários usuários na contabilidade, e cada colaborador pode ter a sua própria lista de empresas.
 
 ## Como funciona
 
-1. Cadastre a empresa: informe o CNPJ e envie o certificado A1 pelo próprio painel (nada de mandar certificado por e-mail).
+1. Comece pelo teste ou cadastre a empresa: para testar, importe um XML ou ZIP de um cliente pelo painel, sem precisar enviar o certificado A1 de toda a carteira. Para a captação automática, informe o CNPJ e envie o certificado A1 pelo próprio painel (nada de mandar certificado por e-mail).
 2. O robô capta sozinho: várias vezes ao dia consulta a SEFAZ e o Ambiente Nacional, respeitando os limites de consulta para evitar bloqueio.
 3. Tudo organizado no painel: XML, PDF e eventos (cancelamentos, cartas de correção) vinculados a cada nota, por empresa, tipo e entrada/saída.
-4. Exporte, analise e confira: ZIP do mês com XML, PDF e planilhas, ou o analytics da empresa com totais, tributos, retenções e os apontamentos da conferência fiscal.
+4. Exporte, analise e confira: ZIP do mês com XML, PDF e planilhas, ou o analytics da empresa e a Carteira, com totais, tributos, retenções, apontamentos da conferência fiscal e alertas por empresa.
 
 ## Documentos captados automaticamente
 
 - NF-e (modelo 55) recebidas pela empresa. Quando chega só o resumo, ele é trocado pelo XML completo assim que fica disponível.
 - CT-e (57) e CT-e OS (67) em que a empresa participa, por exemplo como tomadora.
-- NFS-e do padrão nacional, emitidas e tomadas, pelo Ambiente de Dados Nacional (apenas municípios que usam o padrão nacional).
-- NFC-e (65) emitidas por empresas de São Paulo.
+- NFS-e do padrão nacional, emitidas e tomadas, pelo Ambiente de Dados Nacional (municípios que usam o padrão nacional). Compatível com o novo layout da NFS-e nacional.
+- NFS-e da Nota Paulistana, emitidas e recebidas, buscadas direto na Prefeitura de São Paulo, para empresas de São Paulo com certificado próprio. Ajuda a trazer notas do portal municipal que não chegam ao Ambiente Nacional.
+- NFS-e por procuração: a contabilidade pode buscar as NFS-e do cliente no Sistema Nacional com o próprio certificado, desde que o cliente conceda a procuração eletrônica da NFS-e. Por procuração, só a NFS-e é buscada. NF-e, CT-e e NFC-e continuam precisando do certificado da própria empresa.
+- Aviso no painel quando outro sistema pode estar consultando o CNPJ na SEFAZ.
 - Eventos vinculados: cancelamentos e cartas de correção ligados à nota certa.
 - NF-e de saída não são captadas automaticamente: podem ser importadas por XML ou ZIP vindo do ERP, com validação de assinatura e protocolo.
 
@@ -40,54 +42,66 @@
 - Comparação com o mês anterior e com o mesmo mês do ano anterior.
 - Tributos destacados, tributos retidos e IBS/CBS por mês.
 - Rankings top 10 em XLSX: fornecedores, clientes, produtos (com NCM), serviços, prestadores, transportadoras e municípios/UF.
+- Coluna Regime nos rankings, com aviso quando a nota e a Receita não batem.
+- Ficha do fornecedor: compras, situação cadastral na Receita, regime e produtos comprados, com custo unitário. A situação na Receita é informativa.
 - Insights automáticos: fornecedor ou cliente novo, variação de ±30% (configurável), concentração, notas só com resumo e fora do prazo de ciência.
+
 
 ## Conferência fiscal
 
-Aba do Analytics que, por empresa e período, lê os XML de entrada e de saída e aponta o que merece um segundo olhar. São 10 verificações em 6 temas:
-
-- ICMS-ST: ST destacado com CFOP que não é de ST, e CFOP de ST sem ICMS-ST.
-- CFOP x UF: CFOP incompatível com a UF ou com o destino da operação.
-- Alíquota e DIFAL: alíquota interestadual fora do padrão, venda interestadual a não contribuinte sem DIFAL e compra interestadual de uso e consumo ou ativo.
-- Revenda x uso e consumo: compra que parece de uso e consumo ou ativo (não aponta quando a empresa também vende o item).
-- NCM ausente ou inválido.
-- Cancelamentos e duplicidades: cancelamento fora do prazo ou em outro mês, e possíveis notas duplicadas.
-
-Cada apontamento tem severidade (“erro provável”, “verificar” ou “sugestão”), mostra o encontrado x esperado com link para a nota e o DANFE, pode ser dispensado com motivo (fica registrado quem dispensou) e pode ser exportado em CSV por análise ou XLSX com todas. É um apoio à conferência e não substitui a revisão do contador: usa regras gerais e não considera regimes especiais nem benefícios por UF.
+- Aba do Analytics, por empresa e período, nos XML de entrada e saída. Apoio à conferência: não é auditoria nem parecer, e não substitui a revisão do contador.
+- ICMS-ST, CFOP x UF, alíquota e DIFAL, revenda x uso e consumo, NCM, unidade e quantidade, cancelamentos e duplicidades.
+- Fornecedor inapto, baixado ou suspenso na Receita, nas notas de entrada (situação informativa).
+- IBS/CBS: CST ou Código de Classificação Tributária inexistente ou fora de vigência, CST incompatível com o código e valor de IBS/CBS diferente de base vezes alíquota.
+- Simples Nacional e MEI: aviso quando a empresa chega a 80% do sublimite ou do limite, com projeção do ano. Quando a captação não cobre todas as saídas, o valor aparece como receita mínima conhecida.
+- Código de serviço: NFS-e prestada com item fora da lista da empresa.
+- Palavras-chave escolhidas pelo escritório, por carteira ou por empresa.
+- Numeração de NFC-e e NFS-e: mostra os números que faltam na sequência das notas emitidas pela empresa. A parte de NFC-e se aplica a empresas de SP.
+- Sub-abas Tudo, Produtos e Serviços.
 
 ## Retenções e IBS/CBS
 
-- Selo “Ret.” nas listas de NF-e, NFS-e, CT-e e Documentos, com cada imposto retido (base, percentual e valor) ao passar o mouse.
-- Retenções identificadas: ISS retido, IRRF, INSS/CP, PIS, COFINS, CSLL, PIS/COFINS/CSLL somados na NFS-e nacional e ICMS-ST retido no CT-e.
-- Filtro “Com retenção” nas listas e quadros “Tributos destacados” e “Tributos retidos” no Analytics.
-- Quadro “IBS e CBS por mês” com IBS UF, IBS Municipal e CBS destacados nas notas; colunas de IBS/CBS na planilha do ZIP e na API, e IBS/CBS no DACTE.
+- Selo “Ret.” nas listas, filtro “Com retenção” e quadros de tributos destacados e retidos.
+- Retenções da carteira: o que cada empresa reteve nas notas recebidas e o que os clientes retiveram nas notas emitidas, por empresa e tributo, no mês ou em 12 meses.
+- Notas de serviço com retenção, separadas em prestadas e tomadas, com planilha.
+- IBS e CBS por mês. Tabelas oficiais de CST e de Código de Classificação Tributária, com busca e planilha.
 
-## Segurança e controle
+## Carteira
 
-- Certificado e dados guardados no servidor próprio da Robolabs, não em nuvem de terceiros, com acesso restrito, publicado com segurança pelo Cloudflare.
-- Login no painel web por e-mail, protegido pelo Cloudflare Access.
-- Cada colaborador só enxerga as suas empresas; cada ação fica registrada na auditoria com o e-mail de quem fez.
+- Todas as empresas numa tela: faturamento dos últimos 12 meses e ranking por empresa.
+- Alertas por empresa: certificado vencendo, captura parada, mês sem NFS-e tomada, NFS-e canceladas, substituídas ou retroativas.
+- Resumo “O que mudou”, Retenções da carteira, quadro do Simples Nacional e do MEI e planilha da carteira.
+
+## Margem estimada (aba do Analytics)
+
+- Compara o custo de compra com o preço de venda de cada produto, ligando os dois pelo código de barras (GTIN), usando as NF-e de entrada e as notas de venda já no Robonotas, sem planilha paralela.
+- Mostra custo médio, preço médio, quantidade, valor vendido e margem de cada produto, e a margem geral do período, ponderada pelo valor vendido.
+- Lista “Produtos para conferir” (margem negativa, margem acima de 90% ou unidade suspeita), fora da margem geral.
+- Quadro “Regras do cálculo” na aba e na planilha; exportação em XLSX.
+- Liberada quando há pelo menos 30 produtos com compra e venda no período.
+- Para empresas do varejo que emitem NFC-e (mercados, farmácias, lojas, distribuidoras) e os escritórios de contabilidade que as acompanham.
+- É uma estimativa: orienta decisões de preço e compra, mas não substitui o controle de estoque nem a apuração contábil. Não entram créditos de impostos, perdas, quebras e brindes, estoque comprado antes do período nem compras sem código de barras na nota.
 
 ## Preços
 
-Cobrança mensal por CNPJ monitorado, a partir de R$ 3,00 por CNPJ, sem limite de notas e com conferência fiscal inclusa. O valor da faixa vale para todos os CNPJs (não é progressivo):
+Tudo incluso no mesmo valor: captação automática sem limite de notas, conferência fiscal, visão de retenções e de IBS/CBS, analytics para o contador (rankings, margem estimada e preços de compra), carteira com alertas por empresa, aviso de Simples Nacional e MEI perto do limite, importação manual de XML/ZIP, PDFs (DANFE, DACTE e DANFSe), alertas de vencimento do certificado A1 e vários usuários com permissões.
 
-- Até 50 CNPJs: R$ 5,00 por CNPJ/mês.
-- De 51 a 200 CNPJs: R$ 4,00 por CNPJ/mês, para todos os CNPJs.
-- De 201 a 500 CNPJs: R$ 3,00 por CNPJ/mês, para todos os CNPJs.
+Preço único de R$ 3,00 por CNPJ monitorado por mês:
+
+- R$ 3,00 por CNPJ/mês, para qualquer quantidade até 500 CNPJs.
+- Mensalidade mínima: R$ 99,00 (vale para até 33 CNPJs).
 - Acima de 500 CNPJs: negociação direta (sob consulta).
-- Mensalidade mínima: R$ 99,00.
-- Exemplos: 10 CNPJs = R$ 99,00/mês (mínimo); 100 CNPJs = R$ 400,00/mês; 300 CNPJs = R$ 900,00/mês.
+- Exemplos: 10 CNPJs = R$ 99,00/mês (mínimo); 100 CNPJs = R$ 300,00/mês; 300 CNPJs = R$ 900,00/mês.
 - Plano mensal: implantação de R$ 347,00, cobrada uma única vez.
 - Plano anual: pagamento mensal, com 10% de desconto na mensalidade e implantação isenta.
 - Sem fidelidade em nenhum plano. Mensal: cancele com aviso prévio de 30 dias. Anual: cancelar desliga a renovação automática, sem aviso prévio (só a renovação é cancelada).
 - Garantia de 7 dias: em qualquer plano, você pode desistir em até 7 dias corridos e recebe o dinheiro de volta, sem aviso prévio (direito de arrependimento do Código de Defesa do Consumidor).
 
-Incluído: todas as funcionalidades atuais, vários usuários, analytics e ZIP mensal, conferência fiscal, retenções e IBS/CBS, API REST somente leitura e suporte por WhatsApp e e-mail.
+Incluído: todas as funcionalidades atuais, vários usuários, analytics e ZIP mensal, conferência fiscal, retenções e IBS/CBS, carteira, margem estimada e preços de compra, API REST somente leitura e suporte por WhatsApp e e-mail.
 
 ## Suporte e contato
 
-- Demonstração ao vivo com uma contabilidade de teste, agendada pelo WhatsApp.
+- Teste com os XML de um cliente: envie um ZIP de XMLs de 1 cliente (ou de 3 a 5 CNPJs) e veja o painel na prática, sem precisar enviar o certificado A1 de toda a carteira antes. Também é possível uma demonstração ao vivo com uma contabilidade de teste. Contato pelo WhatsApp.
 - WhatsApp e telefone (vendas e suporte): (12) 3950-0730 — https://wa.me/551239500730
 - Vendas: contato@robolabs.com.br
 - Suporte: suporte@robolabs.digital
@@ -99,4 +113,4 @@ Incluído: todas as funcionalidades atuais, vários usuários, analytics e ZIP m
 - [Preços e simulador](https://robonotas.robolabs.com.br/#precos)
 - [Dúvidas frequentes](https://robonotas.robolabs.com.br/#faq)
 - [Robolabs](https://www.robolabs.com.br): site da empresa
-- [Agendar demonstração pelo WhatsApp](https://wa.me/551239500730)
+- [Testar com XML de um cliente pelo WhatsApp](https://wa.me/551239500730)
